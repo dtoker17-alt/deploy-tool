@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
 """
-deploy-tool — Auto commit, push y deploy a Netlify.
+deploy-tool — Auto commit, push, scraper y deploy a Netlify.
 
 Uso:
-    python deploy.py status          # Ver estado de git + Netlify
-    python deploy.py push -m "msg"   # Commit + push a GitHub
-    python deploy.py netlify         # Deploy a Netlify (draft)
-    python deploy.py netlify --prod  # Deploy a producción
-    python deploy.py go -m "msg"     # push + netlify
-    python deploy.py go -m "msg" --prod  # push + deploy a prod
+    python deploy.py status                 # Ver estado de git + Netlify
+    python deploy.py push -m "msg"          # Commit + push a GitHub
+    python deploy.py netlify                # Deploy a Netlify (draft)
+    python deploy.py netlify --prod         # Deploy a producción
+    python deploy.py scrape                 # Scrape esoccer + generar dashboard
+    python deploy.py scrape --demo          # Scrape con datos demo
+    python deploy.py scrape --demo --push   # Scrape + push a GitHub
+    python deploy.py go -m "msg"            # push + netlify
+    python deploy.py go -m "msg" --prod     # push + deploy a prod
 """
 
 import argparse
 import os
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 
@@ -126,6 +130,21 @@ def cmd_netlify(prod: bool = False) -> bool:
         return False
 
 
+def cmd_scrape(demo: bool = False, do_push: bool = False) -> None:
+    """Run the esoccer scraper."""
+    print("\n⚽ deploy-tool — eSoccer Scraper\n")
+
+    cmd = [sys.executable, "scraper/run.py"]
+    if demo:
+        cmd.append("--demo")
+    if do_push:
+        cmd.extend(["--push", f"auto: esoccer update {datetime.now().strftime('%Y-%m-%d %H:%M')}"])
+
+    result = subprocess.run(cmd, cwd=PROJECT_DIR)
+    if result.returncode != 0:
+        print_step("Error en scraper", "fail")
+
+
 def cmd_go(message: str, prod: bool = False) -> None:
     """Push + Netlify deploy."""
     print(f"\n🚀 deploy-tool — Full pipeline\n")
@@ -167,6 +186,11 @@ Ejemplos:
     netlify_parser = subparsers.add_parser("netlify", help="Deploy a Netlify")
     netlify_parser.add_argument("--prod", action="store_true", help="Deploy a producción")
 
+    # scrape
+    scrape_parser = subparsers.add_parser("scrape", help="Ejecutar scraper de eSoccer")
+    scrape_parser.add_argument("--demo", action="store_true", help="Usar datos demo")
+    scrape_parser.add_argument("--push", action="store_true", help="Push a GitHub después del scrape")
+
     # go
     go_parser = subparsers.add_parser("go", help="Push + Netlify (full pipeline)")
     go_parser.add_argument("-m", "--message", required=True, help="Mensaje del commit")
@@ -180,6 +204,8 @@ Ejemplos:
         cmd_push(args.message)
     elif args.command == "netlify":
         cmd_netlify(args.prod)
+    elif args.command == "scrape":
+        cmd_scrape(demo=args.demo, do_push=args.push)
     elif args.command == "go":
         cmd_go(args.message, args.prod)
 

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eSoccer Analytics — deploy-tool</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+        header { text-align: center; padding: 32px 0; }
+        header h1 { font-size: 2rem; background: linear-gradient(135deg, #22d3ee, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        header p { color: #94a3b8; margin-top: 8px; }
+        .stats-bar { display: flex; gap: 16px; justify-content: center; margin: 24px 0; flex-wrap: wrap; }
+        .stat-box { background: #1e293b; border-radius: 12px; padding: 16px 24px; text-align: center; min-width: 120px; border: 1px solid #334155; }
+        .stat-box .num { font-size: 1.8rem; font-weight: 700; color: #22d3ee; }
+        .stat-box .label { font-size: 0.8rem; color: #64748b; margin-top: 4px; }
+        section { margin: 32px 0; }
+        section h2 { font-size: 1.3rem; margin-bottom: 16px; color: #818cf8; }
+        table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 12px; overflow: hidden; }
+        th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #334155; font-size: 0.9rem; }
+        th { background: #334155; color: #94a3b8; font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
+        tr:hover { background: #263548; }
+        .team-name { font-weight: 600; }
+        .pos { color: #22c55e; }
+        .neg { color: #ef4444; }
+        .bold { font-weight: 700; }
+        .pred-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+        .pred-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; text-align: center; }
+        .pred-team { font-weight: 700; font-size: 1rem; }
+        .pred-trend { font-size: 0.85rem; margin: 6px 0; }
+        .pred-stats { color: #94a3b8; font-size: 0.8rem; }
+        .pred-rating { font-size: 1.4rem; font-weight: 700; color: #22d3ee; margin-top: 8px; }
+        footer { text-align: center; padding: 32px 0; color: #475569; font-size: 0.8rem; }
+        .badge { display: inline-block; background: #1e293b; border: 1px solid #334155; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; color: #94a3b8; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>⚽ eSoccer Analytics</h1>
+        <p>Scraping + análisis automático de eSoccer</p>
+        <span class="badge">Actualizado: 2026-06-21 14:53</span>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-box"><div class="num">30</div><div class="label">Total Partidos</div></div>
+        <div class="stat-box"><div class="num">5</div><div class="label">En Vivo</div></div>
+        <div class="stat-box"><div class="num">10</div><div class="label">Próximos</div></div>
+        <div class="stat-box"><div class="num">13</div><div class="label">Equipos</div></div>
+    </div>
+
+    <section>
+        <h2>🏆 Tabla de Posiciones</h2>
+        <table>
+            <thead><tr>
+                <th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th>
+                <th>GF:GC</th><th>DG</th><th>Pts</th>
+            </tr></thead>
+            <tbody><tr>
+        <td>1</td>
+        <td class="team-name">Ice Phoenix</td>
+        <td>5</td>
+        <td>5</td>
+        <td>0</td>
+        <td>0</td>
+        <td>26:7</td>
+        <td class="pos">+19</td>
+        <td class="bold">15</td>
+    </tr>
+<tr>
+        <td>2</td>
+        <td class="team-name">Shadow Warriors</td>
+        <td>5</td>
+        <td>3</td>
+        <td>0</td>
+        <td>2</td>
+        <td>16:12</td>
+        <td class="pos">+4</td>
+        <td class="bold">9</td>
+    </tr>
+<tr>
+        <td>3</td>
+        <td class="team-name">Velocity FC</td>
+        <td>4</td>
+        <td>3</td>
+        <td>0</td>
+        <td>1</td>
+        <td>14:13</td>
+        <td class="pos">+1</td>
+        <td class="bold">9</td>
+    </tr>
+<tr>
+        <td>4</td>
+        <td class="team-name">Blaze Rovers</td>
+        <td>3</td>
+        <td>2</td>
+        <td>0</td>
+        <td>1</td>
+        <td>11:9</td>
+        <td class="pos">+2</td>
+        <td class="bold">6</td>
+    </tr>
+<tr>
+        <td>5</td>
+        <td class="team-name">Crimson Tide</td>
+        <td>2</td>
+        <td>1</td>
+        <td>1</td>
+        <td>0</td>
+        <td>6:4</td>
+        <td class="pos">+2</td>
+        <td class="bold">4</td>
+    </tr>
+<tr>
+        <td>6</td>
+        <td class="team-name">Golden Eagles</td>
+        <td>4</td>
+        <td>1</td>
+        <td>0</td>
+        <td>3</td>
+        <td>11:16</td>
+        <td class="neg">-5</td>
+        <td class="bold">3</td>
+    </tr>
+<tr>
+        <td>7</td>
+        <td class="team-name">Thunder Hawks</td>
+        <td>1</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>6:2</td>
+        <td class="pos">+4</td>
+        <td class="bold">3</td>
+    </tr>
+<tr>
+        <td>8</td>
+        <td class="team-name">Storm Breakers</td>
+        <td>2</td>
+        <td>1</td>
+        <td>0</td>
+        <td>1</td>
+        <td>7:8</td>
+        <td class="neg">-1</td>
+        <td class="bold">3</td>
+    </tr>
+<tr>
+        <td>9</td>
+        <td class="team-name">Silver Wolves</td>
+        <td>2</td>
+        <td>1</td>
+        <td>0</td>
+        <td>1</td>
+        <td>7:7</td>
+        <td class="pos">+0</td>
+        <td class="bold">3</td>
+    </tr>
+<tr>
+        <td>10</td>
+        <td class="team-name">Cosmos FC</td>
+        <td>2</td>
+        <td>1</td>
+        <td>0</td>
+        <td>1</td>
+        <td>10:5</td>
+        <td class="pos">+5</td>
+        <td class="bold">3</td>
+    </tr>
+<tr>
+        <td>11</td>
+        <td class="team-name">Royal Lions</td>
+        <td>4</td>
+        <td>0</td>
+        <td>1</td>
+        <td>3</td>
+        <td>6:17</td>
+        <td class="neg">-11</td>
+        <td class="bold">1</td>
+    </tr>
+<tr>
+        <td>12</td>
+        <td class="team-name">Dragon FC</td>
+        <td>4</td>
+        <td>0</td>
+        <td>0</td>
+        <td>4</td>
+        <td>8:20</td>
+        <td class="neg">-12</td>
+        <td class="bold">0</td>
+    </tr>
+<tr>
+        <td>13</td>
+        <td class="team-name">Phantom United</td>
+        <td>2</td>
+        <td>0</td>
+        <td>0</td>
+        <td>2</td>
+        <td>3:11</td>
+        <td class="neg">-8</td>
+        <td class="bold">0</td>
+    </tr></tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>🔮 Predicciones</h2>
+        <div class="pred-grid"><div class="pred-card">
+        <div class="pred-team">Thunder Hawks</div>
+        <div class="pred-trend">🔥 Hot</div>
+        <div class="pred-stats">
+            ⚽ 6.0 GF | 2.0 GC
+        </div>
+        <div class="pred-rating">120.0</div>
+    </div>
+<div class="pred-card">
+        <div class="pred-team">Ice Phoenix</div>
+        <div class="pred-trend">🔥 Hot</div>
+        <div class="pred-stats">
+            ⚽ 5.2 GF | 1.4 GC
+        </div>
+        <div class="pred-rating">112.0</div>
+    </div>
+<div class="pred-card">
+        <div class="pred-team">Velocity FC</div>
+        <div class="pred-trend">🔥 Hot</div>
+        <div class="pred-stats">
+            ⚽ 3.5 GF | 3.25 GC
+        </div>
+        <div class="pred-rating">80.0</div>
+    </div>
+<div class="pred-card">
+        <div class="pred-team">Cosmos FC</div>
+        <div class="pred-trend">🔥 Hot</div>
+        <div class="pred-stats">
+            ⚽ 5.0 GF | 2.5 GC
+        </div>
+        <div class="pred-rating">80.0</div>
+    </div>
+<div class="pred-card">
+        <div class="pred-team">Blaze Rovers</div>
+        <div class="pred-trend">🔥 Hot</div>
+        <div class="pred-stats">
+            ⚽ 3.67 GF | 3.0 GC
+        </div>
+        <div class="pred-rating">76.7</div>
+    </div>
+<div class="pred-card">
+        <div class="pred-team">Shadow Warriors</div>
+        <div class="pred-trend">🔥 Hot</div>
+        <div class="pred-stats">
+            ⚽ 3.2 GF | 2.4 GC
+        </div>
+        <div class="pred-rating">68.0</div>
+    </div>
+<div class="pred-card">
+        <div class="pred-team">Storm Breakers</div>
+        <div class="pred-trend">🔥 Hot</div>
+        <div class="pred-stats">
+            ⚽ 3.5 GF | 4.0 GC
+        </div>
+        <div class="pred-rating">65.0</div>
+    </div>
+<div class="pred-card">
+        <div class="pred-team">Silver Wolves</div>
+        <div class="pred-trend">🔥 Hot</div>
+        <div class="pred-stats">
+            ⚽ 3.5 GF | 3.5 GC
+        </div>
+        <div class="pred-rating">65.0</div>
+    </div>
+<div class="pred-card">
+        <div class="pred-team">Crimson Tide</div>
+        <div class="pred-trend">🔥 Hot</div>
+        <div class="pred-stats">
+            ⚽ 3.0 GF | 2.0 GC
+        </div>
+        <div class="pred-rating">60.0</div>
+    </div>
+<div class="pred-card">
+        <div class="pred-team">Golden Eagles</div>
+        <div class="pred-trend">👍 Stable</div>
+        <div class="pred-stats">
+            ⚽ 2.75 GF | 4.0 GC
+        </div>
+        <div class="pred-rating">42.5</div>
+    </div></div>
+    </section>
+
+    <section>
+        <h2>📊 Head-to-Head (Top 20)</h2>
+        <table>
+            <thead><tr>
+                <th>Enfrentamiento</th><th>PJ</th><th>Victorias A</th><th>Victorias B</th><th>Empates</th><th>Prom. Goles</th>
+            </tr></thead>
+            <tbody><tr>
+        <td>Ice Phoenix vs Royal Lions</td>
+        <td>2</td>
+        <td>2 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>6.5</td>
+    </tr>
+<tr>
+        <td>Crimson Tide vs Royal Lions</td>
+        <td>2</td>
+        <td>1 (50.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>1 (50.0%)</td>
+        <td>5.0</td>
+    </tr>
+<tr>
+        <td>Golden Eagles vs Dragon FC</td>
+        <td>1</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>7.0</td>
+    </tr>
+<tr>
+        <td>Shadow Warriors vs Blaze Rovers</td>
+        <td>1</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>3.0</td>
+    </tr>
+<tr>
+        <td>Dragon FC vs Ice Phoenix</td>
+        <td>1</td>
+        <td>0 (0.0%)</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>6.0</td>
+    </tr>
+<tr>
+        <td>Thunder Hawks vs Golden Eagles</td>
+        <td>1</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>8.0</td>
+    </tr>
+<tr>
+        <td>Storm Breakers vs Blaze Rovers</td>
+        <td>1</td>
+        <td>0 (0.0%)</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>8.0</td>
+    </tr>
+<tr>
+        <td>Shadow Warriors vs Ice Phoenix</td>
+        <td>1</td>
+        <td>0 (0.0%)</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>8.0</td>
+    </tr>
+<tr>
+        <td>Shadow Warriors vs Dragon FC</td>
+        <td>1</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>6.0</td>
+    </tr>
+<tr>
+        <td>Golden Eagles vs Silver Wolves</td>
+        <td>1</td>
+        <td>0 (0.0%)</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>5.0</td>
+    </tr>
+<tr>
+        <td>Storm Breakers vs Golden Eagles</td>
+        <td>1</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>7.0</td>
+    </tr>
+<tr>
+        <td>Phantom United vs Shadow Warriors</td>
+        <td>1</td>
+        <td>0 (0.0%)</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>8.0</td>
+    </tr>
+<tr>
+        <td>Phantom United vs Cosmos FC</td>
+        <td>1</td>
+        <td>0 (0.0%)</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>6.0</td>
+    </tr>
+<tr>
+        <td>Silver Wolves vs Velocity FC</td>
+        <td>1</td>
+        <td>0 (0.0%)</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>9.0</td>
+    </tr>
+<tr>
+        <td>Velocity FC vs Shadow Warriors</td>
+        <td>1</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>3.0</td>
+    </tr>
+<tr>
+        <td>Velocity FC vs Ice Phoenix</td>
+        <td>1</td>
+        <td>0 (0.0%)</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>6.0</td>
+    </tr>
+<tr>
+        <td>Velocity FC vs Dragon FC</td>
+        <td>1</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>9.0</td>
+    </tr>
+<tr>
+        <td>Blaze Rovers vs Cosmos FC</td>
+        <td>1</td>
+        <td>1 (100.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>0 (0.0%)</td>
+        <td>9.0</td>
+    </tr></tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>deploy-tool · Datos scrapeados de esoccerbet.org y h2hggl.com</p>
+        <p style="margin-top:4px;">Ejecuta <code>python scraper/run.py</code> para actualizar</p>
+    </footer>
+</div>
+</body>
+</html>
