@@ -1,6 +1,3 @@
 [build]
-  command = "echo 'No build step required'"
+  command = "echo done"
   publish = "."
-
-[build.environment]
-  PYTHON_VERSION = "3.12"
