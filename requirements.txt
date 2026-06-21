@@ -1,0 +1,3 @@
+# deploy-tool - Auto deploy with Git + Netlify
+# Core dependencies (stdlib-only for simplicity)
+# No external deps needed for basic operation
